@@ -23,6 +23,12 @@ For local development, offline use or deploying your own copy, see the [setup gu
 
 Mockups are visual simulations using AI-generated scene backgrounds, not full 3D models or calibrated print proofs. Captions and hashtags are local suggestions, not verified live trends. Projects and uploads remain in memory; kits and favorites are saved in browser storage.
 
+## Support the project
+
+This tool is free and open-source. If it’s useful to you and you’d like to support future projects, buying a flower is entirely optional.
+
+<a href="https://www.buymeacoffee.com/itsaugust"><img src="dist/support-flower.svg" alt="Buy me a flower — support August" width="148"></a>
+
 Made by [August](https://github.com/hey-itsaugust) with the assistance of AI. Released under the [MIT license](LICENSE); bundled fonts, icons and ZIP code retain their [third-party notices](dist/licenses.txt).
 
 See the [guide](docs/guide.md) for export details, license information and testing.
