@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>simple.studio — Mockup library</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="mark.svg" />
+    <script defer src="icons.js"></script>
+    <script defer src="zip.js"></script>
+    <script defer src="render.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="#library" class="logo"
+          ><img src="mark.svg" alt="" />simple.studio</a
+        >
+        <nav>
+          <a href="#library" i="layout-grid">Mockups</a
+          ><a href="#kits" i="palette">Brand kits</a
+          ><a href="#campaign" i="layers">Campaigns</a>
+        </nav>
+        <button id="upload" i="upload" class="primary">Upload design</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="library">
+        <div class="intro">
+          <div>
+            <h1>Mockup library</h1>
+            <p>Upload once to see your design across every scene.</p>
+          </div>
+          <button id="change">
+            <img id="thumb" alt="" />
+            <div><b id="filename"></b><small id="meta"></small></div>
+            <span i="refresh-cw"></span>
+          </button>
+        </div>
+        <div class="bar">
+          <div id="categories"></div>
+          <div class="search">
+            <span i="search"></span
+            ><input
+              id="query"
+              type="search"
+              placeholder="Search mockups"
+              aria-label="Search mockups"
+            />
+          </div>
+          <button id="favorites" title="Favorites only" i="heart"></button>
+        </div>
+        <div id="gallery"></div>
+        <p id="empty" hidden>
+          No matching mockups. Try another category or clear your filters.
+        </p>
+      </section>
+      <section hidden id="kits">
+        <div class="intro">
+          <div>
+            <h1>Brand kits</h1>
+            <p>
+              Save logos, colors, type and caption preferences in this browser.
+            </p>
+          </div>
+          <button class="primary" id="newKit" i="plus">New kit</button>
+        </div>
+        <div id="kitList"></div>
+        <p id="noKit">Start with New kit to create your first brand.</p>
+      </section>
+      <section hidden id="campaign">
+        <div class="intro">
+          <div>
+            <h1>Campaigns</h1>
+            <p>
+              Combine multiple designs and scenes into one downloadable ZIP.
+            </p>
+          </div>
+        </div>
+        <div class="campaign">
+          <div class="panel">
+            <div class="between">
+              <h2>Designs</h2>
+              <button id="addFiles" i="plus">Add designs</button>
+            </div>
+            <div id="inputs"></div>
+            <div class="between">
+              <h2>Choose scenes</h2>
+              <button id="all">Select all</button>
+            </div>
+            <small>Previewing the first selected design</small>
+            <div id="scenes"></div>
+          </div>
+          <div class="panel">
+            <h2>Campaign settings</h2>
+            <label
+              >Campaign name<input
+                id="campaignName"
+                maxlength="70"
+                value="New collection" /></label
+            ><label>Brand kit<select id="campaignKit"></select></label>
+            <label>Output ratio<select id="batchRatio"></select></label
+            ><label
+              >Image format<select id="batchType">
+                <option>PNG</option>
+                <option>JPEG</option>
+              </select></label
+            >
+            <p>
+              Each design replaces the base artwork. Your scene edits and
+              additional layers stay in place. A kit applies its surface color,
+              text style and caption voice. Large batches split into several ZIP
+              files.
+            </p>
+            <p id="total"></p>
+            <button class="primary" i="download" id="batch">
+              Download campaign
+            </button>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span i="check">On-device editing</span
+        ><span>Watermark-free exports</span
+        ><button id="how" i="circle-help">Studio guide</button>
+      </footer>
+    </main>
+    <input
+      hidden
+      type="file"
+      accept="image/png,image/jpeg,image/webp"
+      id="file"
+    />
+    <dialog id="editor">
+      <div class="top">
+        <button title="Back to gallery" id="back" i="arrow-left"></button>
+        <h2 id="sceneName"></h2>
+        <button id="undo" title="Undo" i="undo-2"></button
+        ><button id="redo" title="Redo" i="redo-2"></button
+        ><button class="primary" id="export" i="download">Export</button>
+      </div>
+      <div class="work">
+        <div class="stage">
+          <canvas id="preview" aria-label="Editable mockup"></canvas
+          ><small id="status"></small>
+        </div>
+        <aside>
+          <div class="between">
+            <b>Layers</b><button id="addText" i="type">Text</button
+            ><button id="addImage" i="image">Image</button>
+          </div>
+          <div id="layers"></div>
+          <div id="layerTools"></div>
+          <div class="between">
+            <b>Placement</b
+            ><button id="reset" i="rotate-ccw">Reset layer</button>
+          </div>
+          <div class="row">
+            <button id="fit">Fit</button><button id="fill">Fill</button
+            ><button id="center">Center</button>
+          </div>
+          <div id="ranges"></div>
+          <hr />
+          <b>Scene</b
+          ><label>Apply brand kit<select id="applyKit"></select></label>
+          <label>Surface color<input type="color" id="surface" /></label
+          ><label class="inline"
+            ><input type="checkbox" id="natural" />Keep original surface</label
+          >
+          <label
+            >Lighting<select id="light">
+              <option>Original</option>
+              <option>Warm</option>
+              <option>Cool</option>
+              <option>Monochrome</option>
+              <option>High contrast</option>
+            </select></label
+          >
+          <label>Aspect ratio<select id="ratio"></select></label>
+          <div class="row" id="custom" hidden>
+            <input
+              type="number"
+              id="rw"
+              min="1"
+              max="9999"
+              aria-label="Ratio width"
+            />×<input
+              type="number"
+              id="rh"
+              min="1"
+              max="9999"
+              aria-label="Ratio height"
+            />
+          </div>
+          <label
+            >Export format<select id="format">
+              <option>PNG</option>
+              <option>JPEG</option>
+            </select></label
+          >
+        </aside>
+      </div>
+    </dialog>
+    <dialog id="kit">
+      <form id="kitForm">
+        <div class="between">
+          <h2>Brand kit</h2>
+          <button type="button" data-close i="x" title="Close"></button>
+        </div>
+        <label>Brand name<input id="brand" required maxlength="50" /></label>
+        <button type="button" id="logo">
+          <img id="logoImg" alt="" hidden /><span i="image-plus"
+            >Choose logo</span
+          >
+        </button>
+        <div class="row">
+          <label>Background<input id="paper" type="color" /></label
+          ><label>Text<input id="ink" type="color" /></label
+          ><label>Accent<input id="accent" type="color" /></label>
+        </div>
+        <label>Typeface<select id="font"></select></label
+        ><label>Caption voice<select id="voice"></select></label
+        ><label
+          >Brand hashtags<input
+            id="keywords"
+            maxlength="120"
+            placeholder="#YourBrand #YourCity" /></label
+        ><button class="primary">Save kit</button>
+      </form>
+    </dialog>
+    <dialog id="guide">
+      <div class="between">
+        <h2>Studio guide</h2>
+        <button data-close i="x" title="Close"></button>
+      </div>
+      <p>
+        Drop a JPG, PNG or WebP up to 40 MB onto the library. A transparent PNG
+        works well for logos and product cutouts. Uploading a new design resets
+        scene edits and captions.
+      </p>
+      <p>
+        Open a scene and drag the active layer. Layers are clipped to the print
+        area. Use Fit for the whole design or Fill to cover the surface.
+        Changing the output ratio can crop the photo.
+      </p>
+      <p>
+        Save a brand kit locally and use its logo across the gallery or apply
+        its colors and font in the editor. Clear browser data to remove all
+        local kits and favorites.
+      </p>
+      <p>
+        Campaigns export each selected scene for each design, plus captions and
+        suggested tags. Exports have a 4096 px long edge. Photographic
+        backgrounds are enlarged from their original resolution.
+      </p>
+      <p>
+        Keep this tab open while you work. Images, edits and campaign files stay
+        in memory and clear on reload.
+      </p>
+    </dialog>
+    <dialog id="progress">
+      <h2>Exporting campaign</h2>
+      <p id="message"></p>
+      <progress id="meter"></progress><button id="cancel">Cancel</button>
+    </dialog>
+    <div hidden id="drop">Drop your artwork here</div>
+    <div hidden id="toast" role="status"></div>
+  </body>
+</html>
