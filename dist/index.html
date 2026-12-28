@@ -16,8 +16,9 @@
   .support-flower img { display: block; width: 148px; max-width: 100%; height: auto; }
   .support-flower:hover { opacity: .92; }
   .support-flower:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-  @media print { .support-flower, .support-flower-footer { display: none !important; } }
-  main footer { flex-wrap: wrap; }
+  @media print { .support-flower { display: none !important; } }
+  @media (max-width: 1000px) { header .wrap { height: auto; min-height: 80px; flex-wrap: wrap; padding-block: 10px; } }
+  @media (max-width: 690px) { header .support-flower { margin-left: auto; } header .support-flower img { width: 132px; } }
 </style>
 </head>
   <body>
@@ -32,6 +33,7 @@
           ><a href="#campaign" i="layers">Campaigns</a>
         </nav>
         <button id="upload" i="upload" class="primary">Upload design</button>
+        <a class="support-flower" href="https://www.buymeacoffee.com/itsaugust" target="_blank" rel="noopener noreferrer" aria-label="Buy me a flower — support August (opens a new tab)"><img src="support-flower.svg" alt="Buy me a flower" width="148" height="40"></a>
       </div>
     </header>
     <main class="wrap">
@@ -133,7 +135,6 @@
         <span i="check">On-device editing</span
         ><span>Watermark-free exports</span
         >
-        <a class="support-flower" href="https://www.buymeacoffee.com/itsaugust" target="_blank" rel="noopener noreferrer" aria-label="Buy me a flower — support August (opens a new tab)"><img src="support-flower.svg" alt="Buy me a flower" width="148" height="40"></a>
         <button id="how" i="circle-help">Studio guide</button>
       </footer>
     </main>
